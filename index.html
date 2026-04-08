@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qualitative Analysis: Staff Council Survey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Lao:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Lao', sans-serif;
+            background-color: #f8fafc;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        @page { size: auto; margin: 10mm; }
+        .theme-card {
+            transition: all 0.2s ease-in-out;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        .theme-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Header -->
+    <header class="bg-indigo-600 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold tracking-tight" id="ui-title">Staff Council Survey Analysis</h1>
+                    <p class="mt-2 text-indigo-100 text-lg" id="ui-subtitle">Qualitative breakdown: Reasons for Urgent Proposals</p>
+                </div>
+                <div class="flex items-center gap-4 print:hidden">
+                    <!-- Print Button -->
+                    <button onclick="window.print()" class="flex items-center gap-2 px-3 py-1.5 bg-indigo-50 text-indigo-700 font-semibold rounded-md shadow-sm border border-indigo-200 hover:bg-indigo-100 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                        <span id="ui-print">Print Page</span>
+                    </button>
+
+                    <!-- Export Button -->
+                    <button onclick="exportPDF()" class="flex items-center gap-2 px-3 py-1.5 bg-white text-indigo-600 font-semibold rounded-md shadow-sm border border-indigo-100 hover:bg-indigo-50 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        <span id="ui-export">Export PDF</span>
+                    </button>
+                    
+                    <!-- Language Toggle -->
+                    <div class="flex items-center bg-indigo-700/50 p-1 rounded-lg border border-indigo-500">
+                        <button onclick="setLang('en')" id="btn-en" class="px-3 py-1 rounded-md text-sm font-medium bg-indigo-500 text-white shadow-sm transition-colors">EN</button>
+                        <button onclick="setLang('lo')" id="btn-lo" class="px-3 py-1 rounded-md text-sm font-medium text-indigo-200 hover:text-white hover:bg-indigo-600/50 transition-colors">ລາວ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <!-- Controls / Search -->
+        <div class="mb-8 flex flex-col md:flex-row justify-between items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-slate-200 print:hidden">
+            <p class="text-slate-600" id="ui-desc">Analysis focused specifically on the column: "Reasons for the proposal (brief explanation of necessity)".</p>
+            <div class="relative w-full md:w-72">
+                <input type="text" id="searchInput" placeholder="Search keywords or themes..." 
+                    class="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                <svg class="w-5 h-5 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+            </div>
+        </div>
+
+        <!-- SECTION 1: Quantitative Section (Moved from Section 2) -->
+        <div class="mb-10 bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+            <div class="border-b border-slate-100 pb-3 mb-5">
+                <h2 class="text-xl font-bold text-slate-800" id="ui-section1-title">Section 1: Quantitative Breakdown</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                
+                <!-- Left: Urgent Issues -->
+                <div>
+                    <h3 class="text-md font-semibold text-slate-600 mb-4" id="ui-quant-urgent-title">Urgent Issues Needed (Multiple Choice)</h3>
+                    <div class="space-y-5">
+                        <!-- Option 1 -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-sm font-medium text-slate-700" id="ui-quant-food">Per Diem / Food Allowance (ອັດຕາກິນພະນັກງານເວລາລົງວຽກ)</span>
+                                <span class="text-sm font-bold text-indigo-600">82%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                <div class="bg-indigo-600 h-2.5 rounded-full" style="width: 82%"></div>
+                            </div>
+                        </div>
+                        <!-- Option 2 -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-sm font-medium text-slate-700" id="ui-quant-acc">Accommodation Rate (ອັດຕາທີ່ພັກ)</span>
+                                <span class="text-sm font-bold text-indigo-500">68%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                <div class="bg-indigo-500 h-2.5 rounded-full" style="width: 68%"></div>
+                            </div>
+                        </div>
+                        <!-- Option 3 -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-sm font-medium text-slate-700" id="ui-quant-other">Others Specified (ອື່ນໆລະບຸ)</span>
+                                <span class="text-sm font-bold text-indigo-400">24%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                <div class="bg-indigo-400 h-2.5 rounded-full" style="width: 24%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Office Location Pie Chart -->
+                <div class="flex flex-col items-center border-t md:border-t-0 md:border-l border-slate-100 pt-6 md:pt-0 md:pl-8">
+                    <h3 class="text-md font-semibold text-slate-600 mb-6" id="ui-quant-office-title">Respondent Demographics (Office Location)</h3>
+                    
+                    <!-- CSS Pie Chart -->
+                    <div class="relative w-48 h-48 rounded-full shadow-inner transform hover:scale-105 transition-transform duration-300" 
+                         style="background: conic-gradient(#4f46e5 0% 55%, #ea580c 55% 100%);">
+                        <!-- Optional inner circle for Donut chart style, removed for standard pie -->
+                    </div>
+                    
+                    <!-- Legend -->
+                    <div class="mt-6 flex flex-col gap-3 w-full max-w-[200px]">
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="flex items-center gap-2 text-slate-700 font-medium">
+                                <span class="w-4 h-4 bg-[#4f46e5] rounded-sm shadow-sm"></span>
+                                <span id="ui-office-vte">Vientiane Capital</span>
+                            </div>
+                            <span class="font-bold text-slate-800">55%</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="flex items-center gap-2 text-slate-700 font-medium">
+                                <span class="w-4 h-4 bg-[#ea580c] rounded-sm shadow-sm"></span>
+                                <span id="ui-office-prov">Provinces</span>
+                            </div>
+                            <span class="font-bold text-slate-800">45%</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SECTION 2: Qualitative Themes (Moved from Section 1) -->
+        <div class="mb-12">
+            <div class="border-b-2 border-indigo-100 pb-3 mb-6">
+                <h2 class="text-2xl font-bold text-slate-800" id="ui-section2-title">Section 2: Reasons for the proposal (Qualitative Analysis)</h2>
+            </div>
+            <!-- Themes Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="themesContainer">
+                <!-- Themes will be injected here via JavaScript -->
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-sm">
+        <p id="ui-footer">Generated for Staff Council Review &bull; Qualitative Report Module</p>
+    </footer>
+
+    <script>
+        let currentLang = 'en';
+
+        // Dictionary for Static UI elements
+        const dict = {
+            'ui-title': { en: 'Staff Council Survey Analysis', lo: 'ການວິເຄາະແບບສຳຫຼວດສະພາພະນັກງານ' },
+            'ui-subtitle': { en: 'Qualitative breakdown: Reasons for Urgent Proposals', lo: 'ການວິເຄາະຄຸນນະພາບ: ເຫດຜົນທີ່ຢາກສະເໜີດ່ວນ' },
+            'ui-desc': { en: 'Analysis covers both: "Reasons for the proposal" and "Other issues staff would like to propose".', lo: 'ການວິເຄາະລວມເອົາຂໍ້ມູນຈາກຖັນ: "ເຫດຜົນທີ່ຢາກສະເຫນີ" ແລະ "ບັນຫາອື່ນໆ ທີພະນັກງານຢາກສະເຫນີເພີ່ມເຕີມ".' },
+            'ui-search': { en: 'Search keywords or themes...', lo: 'ຄົ້ນຫາຄຳສັບ ຫຼື ຫົວຂໍ້...' },
+            'ui-no-results': { en: 'No themes found matching your search.', lo: 'ບໍ່ພົບຫົວຂໍ້ທີ່ກົງກັບການຄົ້ນຫາຂອງທ່ານ.' },
+            'ui-footer': { en: 'Generated for Staff Council Review &bull; Qualitative Report Module', lo: 'ສ້າງຂຶ້ນສຳລັບການທົບທວນຂອງສະພາພະນັກງານ &bull; ໂມດູນລາຍງານຄຸນນະພາບ' },
+            'ui-print': { en: 'Print Page', lo: 'ພິມໜ້ານີ້' },
+            'ui-export': { en: 'Export PDF', lo: 'ສົ່ງອອກ PDF' },
+            'ui-section1-title': { en: 'Section 1: Quantitative Breakdown', lo: 'ພາກທີ 1: ສະຖິຕິການຕອບແບບສຳຫຼວດ' },
+            'ui-section2-title': { en: 'Section 2: Reasons for the proposal (Qualitative Analysis)', lo: 'ພາກທີ 2: ເຫດຜົນທີ່ຢາກສະເໜີດ່ວນ (ການວິເຄາະຄຸນນະພາບ)' },
+            'ui-quant-urgent-title': { en: 'Urgent Issues Needed (Multiple Choice)', lo: 'ບັນຫາທີ່ຕ້ອງການໃຫ້ພິຈາລະນາດ່ວນ' },
+            'ui-quant-food': { en: 'Per Diem / Food Allowance (ອັດຕາກິນພະນັກງານເວລາລົງວຽກ)', lo: 'ອັດຕາກິນພະນັກງານເວລາລົງວຽກ' },
+            'ui-quant-acc': { en: 'Accommodation Rate (ອັດຕາທີ່ພັກ)', lo: 'ອັດຕາທີ່ພັກ' },
+            'ui-quant-other': { en: 'Others Specified (ອື່ນໆລະບຸ)', lo: 'ອື່ນໆລະບຸ' },
+            'ui-quant-office-title': { en: 'Respondent Demographics (Office Location)', lo: 'ຂໍ້ມູນຜູ້ຕອບແບບສຳຫຼວດ (ຫ້ອງການປະຈຳການ)' },
+            'ui-office-vte': { en: 'Vientiane Capital', lo: 'ນະຄອນຫຼວງ' },
+            'ui-office-prov': { en: 'Provinces', lo: 'ຕ່າງແຂວງ' }
+        };
+
+        // Themes derived SPECIFICALLY from the "Reasons/Justifications" column
+        const themes = [
+            {
+                id: 1,
+                title: { en: "1. Impact of High Inflation", lo: "1. ຜົນກະທົບຈາກໄພເງິນເຟີ້ອັນຮ້າຍແຮງ" },
+                description: { en: "The most frequently cited reason is the macro-economic inflation causing daily goods to become unaffordable.", lo: "ເຫດຜົນທີ່ຖືກຍົກຂຶ້ນມາຫຼາຍທີ່ສຸດແມ່ນໄພເງິນເຟີ້ມະຫາພາກ ທີ່ເຮັດໃຫ້ສິນຄ້າອຸປະໂພກບໍລິໂພກປະຈຳວັນມີລາຄາແພງຈົນຍາກທີ່ຈະຈ່າຍໄດ້." },
+                keywords: ["Inflation", "ໄພເງິນເຟີ້", "Cost of living", "ຄ່າຄອງຊີບ"],
+                quote: "High inflation rates and soaring oil prices... ອີງຕາມສະພາບປັດຈຸບັນອັດຕາເງິນເຟີ້...",
+                percentage: 90
+            },
+            {
+                id: 2,
+                title: { en: "2. Insufficient Allowance for Actual Field Costs", lo: "2. ເບ້ຍລ້ຽງບໍ່ກຸ້ມຄ່າໃຊ້ຈ່າຍຕົວຈິງໃນພາກສະໜາມ" },
+                description: { en: "Staff explicitly pointed out that current daily allowances cannot cover actual market prices for basic meals (e.g., Pho at 50,000 LAK) and accommodation (e.g., hotels at 500,000 LAK).", lo: "ພະນັກງານລະບຸຢ່າງຊັດເຈນວ່າ ເບ້ຍລ້ຽງປະຈຳວັນໃນປັດຈຸບັນບໍ່ສາມາດກຸ້ມຄ່າອາຫານພື້ນຖານ (ເຊັ່ນ: ເຝີ 50,000 ກີບ) ແລະ ຄ່າໂຮງແຮມ (500,000 ກີບ) ຕາມລາຄາຕະຫຼາດຕົວຈິງໄດ້." },
+                keywords: ["Per diem", "ອັດຕາກິນ", "Actual expense", "ລາຍຈ່າຍຕົວຈິງ", "Pho 50,000"],
+                quote: "ຕອນນີ້ຄ່າຄອງຊີບຂຶ້ນສູງຫຼາຍ ເຟີບາງເຂດ ຖ້ວຍ 50,000 ຂຶ້ນໄປ, ຄ່າທີພັກ ຫຼາຍເຂດ ລາຄາ 500,000 ຂຶ້ນໄປ...",
+                percentage: 85
+            },
+            {
+                id: 3,
+                title: { en: "3. Unprecedented Fuel Price Hikes", lo: "3. ການເໜັງຕີງຂອງລາຄານ້ຳມັນທີ່ສູງຂຶ້ນ" },
+                description: { en: "Soaring oil prices are severely limiting mobility and increasing the financial burden of traveling for project implementation.", lo: "ລາຄານ້ຳມັນທີ່ເພີ່ມຂຶ້ນສູງໄດ້ຈຳກັດການເດີນທາງ ແລະ ເພີ່ມພາລະຄ່າໃຊ້ຈ່າຍໃນການເດີນທາງໄປຈັດຕັ້ງປະຕິບັດໂຄງການຢ່າງໜັກໜ່ວງ." },
+                keywords: ["Fuel", "ນ້ຳມັນ", "Oil prices", "ລາຄານ້ຳມັນ"],
+                quote: "the fuel prices are on extremely rises and other food and good price are increased.",
+                percentage: 75
+            },
+            {
+                id: 4,
+                title: { en: "4. Extreme Prices in Tourist Zones", lo: "4. ລາຄາສິນຄ້າທີ່ແພງເປັນພິເສດໃນເຂດທ່ອງທ່ຽວ" },
+                description: { en: "A specific necessity highlighted was the disproportionately high cost of living when conducting field work in designated tourist cities.", lo: "ເຫດຜົນສະເພາະທີ່ຖືກຍົກໃຫ້ເຫັນຄື ຄ່າຄອງຊີບທີ່ສູງຜິດປົກກະຕິ ເວລາລົງເຮັດວຽກພາກສະໜາມຢູ່ບັນດາເມືອງທີ່ເປັນແຫຼ່ງທ່ອງທ່ຽວ." },
+                keywords: ["Tourist zones", "ເຂດທ່ອງທ່ຽວ", "Fieldwork", "ລົງສະໜາມ"],
+                quote: "ເຮັດໃຫ້ເວລາລົງສະໜາມພົບຄວາມຫຍຸ້ງຍາກ ໂດຍສະເພາະເຂດຕົວເມືອງທ້ອງທ່ຽວ ຄ່າຄອງຊີບສູງຫຼາຍ ເຮັດໃຫ້ອັດຕາທີພະນັກງານໄດ້ບໍ່ພຽງພໍ.",
+                percentage: 45
+            },
+            {
+                id: 5,
+                title: { en: "5. Review of Legacy Contracts", lo: "5. ການທົບທວນສັນຍາວ່າຈ້າງເກົ່າ" },
+                description: { en: "Staff are proposing a review of old contracts and foundational policies now that project funding is perceived as stable.", lo: "ພະນັກງານສະເໜີໃຫ້ທົບທວນຄືນສັນຍາວ່າຈ້າງເກົ່າ ແລະ ນະໂຍບາຍພື້ນຖານ ເນື່ອງຈາກປັດຈຸບັນເຫັນວ່າໂຄງການມີຄວາມໝັ້ນຄົງທາງດ້ານການເງິນແລ້ວ." },
+                keywords: ["Contracts", "ສັນຍາເກົ່າ", "Policy", "ນະໂຍບາຍ"],
+                quote: "...ຫວັງຢ່າງຍິ່ງວ່າທາງຄະນະບໍລິຫານ ຈະພິຈາລະນາອະນຸມັດໃຫ້ເລີ້ມຈາກາສັນຍາເກົ່າຕັ້ງແຕ່ເລີ້ມຕົ້ນເຮັດວຽກ...",
+                percentage: 20
+            },
+            {
+                id: 6,
+                title: { en: "6. Call for Urgent Management Action", lo: "6. ການຮຽກຮ້ອງໃຫ້ຄະນະບໍລິຫານແກ້ໄຂດ່ວນ" },
+                description: { en: "Beyond specific financial points, there is a strong call for leadership to intervene rapidly to keep pace with the fast-changing economic situation.", lo: "ນອກເໜືອຈາກບັນຫາການເງິນສະເພາະ, ຍັງມີການຮຽກຮ້ອງຢ່າງໜັກແໜ້ນໃຫ້ຄະນະບໍລິຫານຮີບດ່ວນພິຈາລະນາແກ້ໄຂ ເພື່ອໃຫ້ທັນກັບສະພາບການປ່ຽນແປງໄວ." },
+                keywords: ["Urgent", "ຮີບດ່ວນ", "Management", "ຄະນະບໍລິຫານ"],
+                quote: "ໃຫ້ທີມບໍລິຫານພິຈາລະນາຮີບດ່ວນເພື່ອໃຫ້ທັນສະພາບການ",
+                percentage: 35
+            }
+        ];
+
+        function updateUI() {
+            // Update static elements
+            document.getElementById('ui-title').innerHTML = dict['ui-title'][currentLang];
+            document.getElementById('ui-subtitle').innerHTML = dict['ui-subtitle'][currentLang];
+            document.getElementById('ui-desc').innerHTML = dict['ui-desc'][currentLang];
+            document.getElementById('searchInput').placeholder = dict['ui-search'][currentLang];
+            document.getElementById('ui-footer').innerHTML = dict['ui-footer'][currentLang];
+            document.getElementById('ui-print').innerHTML = dict['ui-print'][currentLang];
+            document.getElementById('ui-export').innerHTML = dict['ui-export'][currentLang];
+            
+            // Sections mapping
+            document.getElementById('ui-section1-title').innerHTML = dict['ui-section1-title'][currentLang];
+            document.getElementById('ui-section2-title').innerHTML = dict['ui-section2-title'][currentLang];
+            
+            // Quant labels mapping
+            document.getElementById('ui-quant-urgent-title').innerHTML = dict['ui-quant-urgent-title'][currentLang];
+            document.getElementById('ui-quant-food').innerHTML = dict['ui-quant-food'][currentLang];
+            document.getElementById('ui-quant-acc').innerHTML = dict['ui-quant-acc'][currentLang];
+            document.getElementById('ui-quant-other').innerHTML = dict['ui-quant-other'][currentLang];
+            
+            // Office Location mapping
+            document.getElementById('ui-quant-office-title').innerHTML = dict['ui-quant-office-title'][currentLang];
+            document.getElementById('ui-office-vte').innerHTML = dict['ui-office-vte'][currentLang];
+            document.getElementById('ui-office-prov').innerHTML = dict['ui-office-prov'][currentLang];
+
+            // Update toggle button styling
+            const activeClass = "px-3 py-1 rounded-md text-sm font-medium bg-indigo-500 text-white shadow-sm transition-colors";
+            const inactiveClass = "px-3 py-1 rounded-md text-sm font-medium text-indigo-200 hover:text-white hover:bg-indigo-600/50 transition-colors";
+
+            document.getElementById('btn-en').className = currentLang === 'en' ? activeClass : inactiveClass;
+            document.getElementById('btn-lo').className = currentLang === 'lo' ? activeClass : inactiveClass;
+        }
+
+        function setLang(lang) {
+            currentLang = lang;
+            updateUI();
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            filterAndRender(searchTerm);
+        }
+
+        function renderThemes(themesToRender) {
+            const container = document.getElementById('themesContainer');
+            container.innerHTML = ''; // Clear current
+            
+            if (themesToRender.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full py-12 text-center text-slate-500">
+                        <svg class="mx-auto h-12 w-12 text-slate-300 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <p class="text-lg">${dict['ui-no-results'][currentLang]}</p>
+                    </div>`;
+                return;
+            }
+
+            themesToRender.forEach(theme => {
+                const keywordTags = theme.keywords.map(kw => 
+                    `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800 border border-indigo-200">
+                        ${kw}
+                    </span>`
+                ).join('');
+
+                const cardHtml = `
+                    <div class="theme-card bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col h-full">
+                        <div class="p-6 flex-grow">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-xl font-bold text-slate-800 pr-4">${theme.title[currentLang]}</h3>
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-md text-sm font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                                    ${theme.percentage}%
+                                </span>
+                            </div>
+                            
+                            <div class="w-full bg-slate-100 rounded-full h-1.5 mb-4">
+                                <div class="bg-indigo-500 h-1.5 rounded-full" style="width: ${theme.percentage}%"></div>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                ${keywordTags}
+                            </div>
+                            <p class="text-slate-600 mb-4 leading-relaxed">
+                                ${theme.description[currentLang]}
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 p-5 border-t border-slate-100">
+                            <div class="relative">
+                                <svg class="absolute top-0 left-0 transform -translate-x-2 -translate-y-2 h-6 w-6 text-indigo-200" fill="currentColor" viewBox="0 0 32 32">
+                                    <path d="M9.352 4C4.456 7.456 1 13.12 1 19.36c0 5.088 3.072 8.064 6.624 8.064 3.36 0 5.856-2.688 5.856-5.856 0-3.168-2.208-5.472-5.088-5.472-.576 0-1.344.096-1.536.192.48-3.264 3.552-7.104 6.624-9.024L9.352 4zm16.512 0c-4.896 3.456-8.352 9.12-8.352 15.36 0 5.088 3.072 8.064 6.624 8.064 3.264 0 5.856-2.688 5.856-5.856 0-3.168-2.304-5.472-5.184-5.472-.576 0-1.248.096-1.44.192.48-3.264 3.552-7.104 6.624-9.024L25.864 4z" />
+                                </svg>
+                                <p class="relative pl-6 text-sm text-slate-700 italic font-medium">
+                                    "${theme.quote}"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        }
+
+        function filterAndRender(searchTerm = '') {
+            const filteredThemes = themes.filter(theme => {
+                // Search across both English and Lao text to ensure search works regardless of current toggle
+                const textToSearch = `${theme.title.en} ${theme.title.lo} ${theme.description.en} ${theme.description.lo} ${theme.keywords.join(' ')}`.toLowerCase();
+                return textToSearch.includes(searchTerm);
+            });
+            renderThemes(filteredThemes);
+        }
+
+        // Initialize UI and render based on default language
+        updateUI();
+        filterAndRender();
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            filterAndRender(e.target.value.toLowerCase());
+        });
+
+        // Export PDF
+        function exportPDF() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
